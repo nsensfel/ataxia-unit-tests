@@ -27,8 +27,12 @@ test_0 () ->
 		ataxia_client:add(S0Client, add_test_db, {temp, write}, <<"Test 0.">>),
 
 	case Result of
-		{ok, ID} ->
-			io:format("[O] Test successful. Item added with ID ~p.~n", [ID]),
+		{ok, ID, Version} ->
+			io:format
+			(
+				"[O] Test successful. Item added with ID ~p, Version ~p.~n",
+				[ID, Version]
+			),
 			ok;
 
 		Other ->
@@ -46,11 +50,11 @@ test_1 () ->
 		ataxia_client:add(S0Client, add_test_db, write, <<"Test 1.">>),
 
 	case Result of
-		{ok, Lock, ID} ->
+		{ok, ID, Lock, Version} ->
 			io:format
 			(
-				"[O] Test successful. Item added with ID ~p, obtained lock ~p.~n",
-				[ID, Lock]
+				"[O] Test successful. Item added with ID ~p, Version ~p, obtained lock ~p.~n",
+				[ID, Version, Lock]
 			),
 			ok;
 
